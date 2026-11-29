@@ -94,14 +94,15 @@ Cada execução cria uma pasta nova em `runs/<ambiente>/`. Consulte `report.json
 
 ## Treinamento posterior
 
-Para usar todo este subconjunto em uma execução mais longa:
+Para treinar o modelo original, avaliar o checkpoint final em todo o conjunto de teste e exportar os resultados em CSV, relatório e gráfico, siga [TREINAR_ORIGINAL.md](TREINAR_ORIGINAL.md). O comando principal é:
 
 ```bash
-environments/baseline/bin/python scripts/run_nomad.py --workspace baseline --epochs 5
-environments/experiments/bin/python scripts/run_nomad.py --workspace experiments --epochs 5
+environments/baseline/bin/python -u scripts/baseline_manual.py train --name original-seed0 --epochs 30 --batch-size 16 --seed 0
 ```
 
-Os dois ambientes começam com a arquitetura original. Substituições de módulos ainda precisam ser implementadas e expostas pelo inicializador; não basta alterar um YAML que o inicializador não lê. Preserve o protocolo comum, quantidade de treinamento e avaliação. A semente fixa ajuda a comparação, mas não garante determinismo numérico completo na GPU. Para resultados finais, use várias sementes quando viável e métricas agregadas em toda a avaliação.
+O treinamento só começa quando esse comando é executado. O script `run_nomad.py` permanece como teste de integração e não deve ser usado para produzir a tabela científica final, pois seu resumo registra métricas de apenas um lote.
+
+Os dois ambientes começam com a arquitetura original. Substituições de módulos ainda precisam ser implementadas na pasta de experimentos. Preserve o protocolo comum, quantidade de treinamento e avaliação. A semente fixa ajuda a comparação, mas não garante determinismo numérico completo na GPU.
 
 ## Pontos do código original que afetam a interpretação
 
