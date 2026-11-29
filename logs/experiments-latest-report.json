@@ -25,16 +25,16 @@
   "train_steps": 4,
   "eval_batches": 2,
   "goal_mask_invariance_max_error": 0.0,
-  "train_eval_seconds": 2.0993869304656982,
+  "train_eval_seconds": 1.7175419330596924,
   "peak_gpu_memory_bytes": 741422080,
   "single_test_batch_metrics_after_smoke_NOT_benchmark": {
-    "uc_action_loss": 66.39282989501953,
-    "uc_action_waypts_cos_sim": 0.07354728132486343,
-    "uc_multi_action_waypts_cos_sim": -0.04925640672445297,
-    "gc_dist_loss": 220.88742065429688,
-    "gc_action_loss": 47.367759704589844,
-    "gc_action_waypts_cos_sim": -0.34130820631980896,
-    "gc_multi_action_waypts_cos_sim": -0.1597064733505249
+    "uc_action_loss": 66.39683532714844,
+    "uc_action_waypts_cos_sim": 0.07351036369800568,
+    "uc_multi_action_waypts_cos_sim": -0.049295101314783096,
+    "gc_dist_loss": 220.88658142089844,
+    "gc_action_loss": 47.36503982543945,
+    "gc_action_waypts_cos_sim": -0.3413006365299225,
+    "gc_multi_action_waypts_cos_sim": -0.15968109667301178
   },
   "checks": [
     "gpu_kernel",

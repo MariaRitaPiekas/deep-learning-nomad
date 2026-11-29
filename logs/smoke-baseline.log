@@ -1,24 +1,24 @@
 /home/maria/Documents/Faculdade/deep_learning/environments/baseline/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   warnings.warn(
 Start ViNT DP Training Epoch 0/0
-Train Batch:   0%|          | 0/4 [00:00<?, ?it/s]Train Batch:   0%|          | 0/4 [00:00<?, ?it/s, loss=1.11](epoch 0) (batch 0/3) uc_action_loss (train): 47.5915 (100pt moving_avg: 47.5915) (avg: 47.5915)
-(epoch 0) (batch 0/3) uc_action_waypts_cos_sim (train): 0.5099 (100pt moving_avg: 0.5099) (avg: 0.5099)
+Train Batch:   0%|          | 0/4 [00:00<?, ?it/s]Train Batch:   0%|          | 0/4 [00:00<?, ?it/s, loss=1.11](epoch 0) (batch 0/3) uc_action_loss (train): 47.588 (100pt moving_avg: 47.588) (avg: 47.588)
+(epoch 0) (batch 0/3) uc_action_waypts_cos_sim (train): 0.51 (100pt moving_avg: 0.51) (avg: 0.51)
 (epoch 0) (batch 0/3) uc_multi_action_waypts_cos_sim (train): 0.5494 (100pt moving_avg: 0.5494) (avg: 0.5494)
-(epoch 0) (batch 0/3) gc_dist_loss (train): 188.9176 (100pt moving_avg: 188.9176) (avg: 188.9176)
-(epoch 0) (batch 0/3) gc_action_loss (train): 46.6839 (100pt moving_avg: 46.6839) (avg: 46.6839)
+(epoch 0) (batch 0/3) gc_dist_loss (train): 188.9173 (100pt moving_avg: 188.9173) (avg: 188.9173)
+(epoch 0) (batch 0/3) gc_action_loss (train): 46.6844 (100pt moving_avg: 46.6844) (avg: 46.6844)
 (epoch 0) (batch 0/3) gc_action_waypts_cos_sim (train): 0.7545 (100pt moving_avg: 0.7545) (avg: 0.7545)
 (epoch 0) (batch 0/3) gc_multi_action_waypts_cos_sim (train): 0.7907 (100pt moving_avg: 0.7907) (avg: 0.7907)
-Train Batch:  25%|██▌       | 1/4 [00:00<00:01,  1.74it/s, loss=1.11]Train Batch:  25%|██▌       | 1/4 [00:00<00:01,  1.74it/s, loss=0.974]Train Batch:  50%|█████     | 2/4 [00:00<00:00,  3.25it/s, loss=0.974]Train Batch:  50%|█████     | 2/4 [00:00<00:00,  3.25it/s, loss=1.08] Train Batch:  75%|███████▌  | 3/4 [00:00<00:00,  4.30it/s, loss=1.08]Train Batch:  75%|███████▌  | 3/4 [00:00<00:00,  4.30it/s, loss=1.15]Train Batch: 100%|██████████| 4/4 [00:00<00:00,  4.97it/s, loss=1.15]                                                                     Saved EMA model to /home/maria/Documents/Faculdade/deep_learning/runs/baseline/smoke-20261129-194022/ema_latest.pth
-Saved model to /home/maria/Documents/Faculdade/deep_learning/runs/baseline/smoke-20261129-194022/0.pth
+Train Batch:  25%|██▌       | 1/4 [00:00<00:01,  2.60it/s, loss=1.11]Train Batch:  25%|██▌       | 1/4 [00:00<00:01,  2.60it/s, loss=0.974]Train Batch:  50%|█████     | 2/4 [00:00<00:00,  4.35it/s, loss=0.974]Train Batch:  50%|█████     | 2/4 [00:00<00:00,  4.35it/s, loss=1.08] Train Batch:  75%|███████▌  | 3/4 [00:00<00:00,  5.31it/s, loss=1.08]Train Batch:  75%|███████▌  | 3/4 [00:00<00:00,  5.31it/s, loss=1.15]Train Batch: 100%|██████████| 4/4 [00:00<00:00,  5.69it/s, loss=1.15]                                                                     Saved EMA model to /home/maria/Documents/Faculdade/deep_learning/runs/baseline/smoke-20261129-201906/ema_latest.pth
+Saved model to /home/maria/Documents/Faculdade/deep_learning/runs/baseline/smoke-20261129-201906/0.pth
 Start recon_test ViNT DP Testing Epoch 0/0
-Evaluating recon_test for epoch 0:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating recon_test for epoch 0:   0%|          | 0/2 [00:00<?, ?it/s, loss=1.19](epoch 0) (batch 0/1) uc_action_loss (recon_test): 73.6279 (100pt moving_avg: 73.6279) (avg: 73.6279)
-(epoch 0) (batch 0/1) uc_action_waypts_cos_sim (recon_test): -0.3611 (100pt moving_avg: -0.3611) (avg: -0.3611)
+Evaluating recon_test for epoch 0:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating recon_test for epoch 0:   0%|          | 0/2 [00:00<?, ?it/s, loss=1.19](epoch 0) (batch 0/1) uc_action_loss (recon_test): 73.6259 (100pt moving_avg: 73.6259) (avg: 73.6259)
+(epoch 0) (batch 0/1) uc_action_waypts_cos_sim (recon_test): -0.361 (100pt moving_avg: -0.361) (avg: -0.361)
 (epoch 0) (batch 0/1) uc_multi_action_waypts_cos_sim (recon_test): -0.42 (100pt moving_avg: -0.42) (avg: -0.42)
-(epoch 0) (batch 0/1) gc_dist_loss (recon_test): 269.4457 (100pt moving_avg: 269.4457) (avg: 269.4457)
-(epoch 0) (batch 0/1) gc_action_loss (recon_test): 37.197 (100pt moving_avg: 37.197) (avg: 37.197)
+(epoch 0) (batch 0/1) gc_dist_loss (recon_test): 269.4448 (100pt moving_avg: 269.4448) (avg: 269.4448)
+(epoch 0) (batch 0/1) gc_action_loss (recon_test): 37.1955 (100pt moving_avg: 37.1955) (avg: 37.1955)
 (epoch 0) (batch 0/1) gc_action_waypts_cos_sim (recon_test): 0.5794 (100pt moving_avg: 0.5794) (avg: 0.5794)
 (epoch 0) (batch 0/1) gc_multi_action_waypts_cos_sim (recon_test): 0.6203 (100pt moving_avg: 0.6203) (avg: 0.6203)
-Evaluating recon_test for epoch 0:  50%|█████     | 1/2 [00:00<00:00,  1.61it/s, loss=1.19]Evaluating recon_test for epoch 0:  50%|█████     | 1/2 [00:00<00:00,  1.61it/s, loss=1.14]                                                                                           
+Evaluating recon_test for epoch 0:  50%|█████     | 1/2 [00:00<00:00,  1.81it/s, loss=1.19]Evaluating recon_test for epoch 0:  50%|█████     | 1/2 [00:00<00:00,  1.81it/s, loss=1.14]                                                                                           
 {
   "workspace": "baseline",
   "smoke": true,
@@ -46,16 +46,16 @@ Start recon_test ViNT DP Testing Epoch 0/0
   "train_steps": 4,
   "eval_batches": 2,
   "goal_mask_invariance_max_error": 0.0,
-  "train_eval_seconds": 2.2514054775238037,
+  "train_eval_seconds": 1.9559195041656494,
   "peak_gpu_memory_bytes": 741422080,
   "single_test_batch_metrics_after_smoke_NOT_benchmark": {
-    "uc_action_loss": 66.40419006347656,
-    "uc_action_waypts_cos_sim": 0.0735032707452774,
-    "uc_multi_action_waypts_cos_sim": -0.049279142171144485,
-    "gc_dist_loss": 220.886474609375,
-    "gc_action_loss": 47.3699836730957,
-    "gc_action_waypts_cos_sim": -0.3414020240306854,
-    "gc_multi_action_waypts_cos_sim": -0.15975803136825562
+    "uc_action_loss": 66.40279388427734,
+    "uc_action_waypts_cos_sim": 0.07353079319000244,
+    "uc_multi_action_waypts_cos_sim": -0.049260348081588745,
+    "gc_dist_loss": 220.8857421875,
+    "gc_action_loss": 47.370018005371094,
+    "gc_action_waypts_cos_sim": -0.3413350284099579,
+    "gc_multi_action_waypts_cos_sim": -0.15971435606479645
   },
   "checks": [
     "gpu_kernel",
@@ -69,4 +69,4 @@ Start recon_test ViNT DP Testing Epoch 0/0
     "ema_checkpoint_reload"
   ]
 }
-OUTPUT=/home/maria/Documents/Faculdade/deep_learning/runs/baseline/smoke-20261129-194022
+OUTPUT=/home/maria/Documents/Faculdade/deep_learning/runs/baseline/smoke-20261129-201906

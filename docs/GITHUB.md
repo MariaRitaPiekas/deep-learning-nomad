@@ -1,8 +1,13 @@
 # Colaboração pelo GitHub
 
-O projeto usa dois repositórios privados da conta MariaRitaPiekas. `deep-learning-nomad` contém os scripts de preparação, documentação, versões das dependências, manifesto dos dados, listas de treino e teste e logs. `nomad-experiments` contém o histórico do código do NoMaD, com `main` no commit original e `final/experiments` para as modificações do trabalho. Este segundo repositório é uma cópia privada independente, não um fork público do GitHub.
+Todo o trabalho está no repositório privado [MariaRitaPiekas/deep-learning-nomad](https://github.com/MariaRitaPiekas/deep-learning-nomad). Ele inclui documentação, scripts, versões das dependências, manifesto dos dados, listas de treino e teste, logs e o código completo do NoMaD em duas pastas:
 
-Os ambientes Python, dados HDF5 e JPEG, caches, checkpoints e clones locais ficam fora do repositório de preparação. Os scripts permitem recriar esses arquivos. O colaborador GiBorelli foi convidado com permissão de escrita nos dois repositórios; precisa aceitar os convites para acessar.
+- `workspaces/baseline/`: cópia do código original usado como referência.
+- `workspaces/experiments/`: cópia destinada às substituições de módulos.
+
+As pastas são versionadas pelo mesmo Git da raiz. Cada uma possui seu próprio ambiente Python em `environments/`. Dados pesados, caches, ambientes Python, dependências externas e checkpoints continuam ignorados pelo Git e podem ser recriados pelos scripts.
+
+O antigo repositório `nomad-experiments` está arquivado e foi substituído por este repositório único. GiBorelli tem um convite com permissão de escrita no repositório principal; precisa aceitá-lo para acessar.
 
 ## Preparar outra máquina
 
@@ -10,42 +15,23 @@ Os ambientes Python, dados HDF5 e JPEG, caches, checkpoints e clones locais fica
 git clone git@github.com:MariaRitaPiekas/deep-learning-nomad.git
 cd deep-learning-nomad
 bash scripts/setup_environments.sh
-
-# Conectar o clone dos autores à cópia privada do trabalho
-git -C visualnav-transformer remote add trabalho git@github.com:MariaRitaPiekas/nomad-experiments.git
-git -C visualnav-transformer fetch trabalho
-git -C workspaces/experiments merge --ff-only trabalho/final/experiments
-git -C workspaces/experiments branch --set-upstream-to=trabalho/final/experiments
-
-# Obter os dados e testar
 environments/experiments/bin/python scripts/prepare_recon.py --trajectories 24
 bash scripts/test_all.sh
 ```
 
-A instalação requer `uv`, Git, acesso aos repositórios e uma GPU compatível para os testes locais preparados. O script não instala drivers NVIDIA. O remote `origin` do clone em `visualnav-transformer/` continua apontando para os autores; `trabalho` aponta para a cópia privada da Maria.
+A instalação requer `uv`, Git, acesso ao repositório e uma GPU compatível para os testes locais preparados. O script não instala drivers NVIDIA. O código do NoMaD já vem no clone, sem configuração de outro remoto ou worktree. A dependência pública `diffusion_policy` é baixada pelo instalador no commit documentado.
 
-## Enviar preparação e documentação
+## Enviar alterações
 
-Na pasta principal:
+Execute na pasta principal:
 
 ```bash
 git status
-git add README.md docs scripts environments/requirements.in environments/requirements.lock
-git commit -m "Atualiza preparação e documentação"
+git add workspaces/experiments/train/ scripts/ docs/ README.md
+git commit -m "Descreve as alterações do trabalho"
 git push
 ```
 
-Inclua outros arquivos específicos quando necessário, após conferir `git status`. Não adicione ambientes ou dados pesados à força.
+Selecione os arquivos de acordo com a alteração e confira o diff antes do commit. O mesmo commit pode conter mudanças no modelo, scripts e documentação. Para uma linha de trabalho independente, crie uma branch na raiz com `git switch -c nome-da-branch`.
 
-## Enviar mudanças do modelo
-
-As alterações do modelo devem ser feitas em `workspaces/experiments/`:
-
-```bash
-git -C workspaces/experiments status
-git -C workspaces/experiments add train/
-git -C workspaces/experiments commit -m "Descreve a substituição de módulo"
-git -C workspaces/experiments push -u trabalho final/experiments
-```
-
-O baseline em `workspaces/baseline/` permanece no commit original e não acompanha a branch de experimentos. Os worktrees compartilham a configuração de remotes do clone original, mas têm arquivos de trabalho separados. Preserve os arquivos LICENSE e a atribuição aos autores ao modificar ou redistribuir o código.
+Preserve o código de `workspaces/baseline/` durante os experimentos e mantenha os arquivos LICENSE e a atribuição aos autores. Os dados e scripts de avaliação devem ser os mesmos ao comparar o baseline às variantes.

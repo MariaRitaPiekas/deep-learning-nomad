@@ -2,7 +2,7 @@
 
 Preparação local para executar o NoMaD original e futuras substituições de módulos em ambientes e diretórios separados, usando um subconjunto público do RECON.
 
-Leia [a documentação dos ambientes, dados e testes](docs/AMBIENTES.md) e [os resultados da validação](docs/RESULTADOS.md). O clone original está em `visualnav-transformer/`; as alterações devem ficar em `workspaces/experiments/`.
+Leia [a documentação dos ambientes, dados e testes](docs/AMBIENTES.md) e [os resultados da validação](docs/RESULTADOS.md). O código original está em `workspaces/baseline/`; as alterações devem ficar em `workspaces/experiments/`.
 
 ```bash
 # Recriar os ambientes com versões fixadas
@@ -18,9 +18,8 @@ bash scripts/test_all.sh
 
 Os resultados de integração ficam em `logs/` e `runs/`. Eles verificam funcionamento; o treinamento e a comparação científica dos módulos são etapas posteriores.
 
-## Repositórios privados
+## Repositório privado
 
-- [deep-learning-nomad](https://github.com/MariaRitaPiekas/deep-learning-nomad): preparação, documentação, scripts e registros dos testes.
-- [nomad-experiments](https://github.com/MariaRitaPiekas/nomad-experiments): código dos autores na branch `main` e trabalho na branch `final/experiments`.
+Tudo está em [deep-learning-nomad](https://github.com/MariaRitaPiekas/deep-learning-nomad): preparação, documentação e as duas pastas de código em `workspaces/baseline/` e `workspaces/experiments/`. Os ambientes Python e os resultados continuam separados por pasta.
 
-Consulte [o fluxo de colaboração pelo GitHub](docs/GITHUB.md) para clonar e enviar alterações de cada parte.
+Consulte [o fluxo de colaboração pelo GitHub](docs/GITHUB.md). O antigo `nomad-experiments` foi substituído por este repositório único.

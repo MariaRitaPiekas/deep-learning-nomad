@@ -1,6 +1,5 @@
 /environments/baseline/
 /environments/experiments/
-/workspaces/
 /vendor/
 /data/raw/
 /data/processed/
@@ -8,6 +7,8 @@
 /data/splits/**/*.pkl
 /runs/
 __pycache__/
+*.egg-info/
+*.pyc
 
 /visualnav-transformer/
 .env

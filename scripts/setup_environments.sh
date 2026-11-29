@@ -5,21 +5,10 @@ cd "$PROJECT_ROOT"
 export UV_HTTP_TIMEOUT=600
 mkdir -p environments workspaces vendor logs
 uv python install 3.10.20
-if [[ ! -d visualnav-transformer/.git ]]; then
-  git clone https://github.com/robodhruv/visualnav-transformer.git visualnav-transformer
-fi
-SOURCE_COMMIT=$(cat environments/source-commit.txt)
 for variant in baseline experiments; do
-  if [[ ! -e "workspaces/$variant/.git" ]]; then
-    if [[ "$variant" == baseline ]]; then
-      git -C visualnav-transformer worktree add --detach "../workspaces/$variant" "$SOURCE_COMMIT"
-    else
-      if git -C visualnav-transformer show-ref --verify --quiet refs/heads/final/experiments; then
-        git -C visualnav-transformer worktree add "../workspaces/$variant" final/experiments
-      else
-        git -C visualnav-transformer worktree add -b final/experiments "../workspaces/$variant" "$SOURCE_COMMIT"
-      fi
-    fi
+  if [[ ! -f "workspaces/$variant/train/setup.py" ]]; then
+    echo "Código ausente em workspaces/$variant. Restaure os arquivos versionados pelo Git." >&2
+    exit 1
   fi
   if [[ ! -f "environments/$variant/pyvenv.cfg" ]]; then
     uv venv --python 3.10.20 "environments/$variant"

@@ -6,9 +6,9 @@ A preparação separa o código e os ambientes Python do baseline e das futuras 
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `visualnav-transformer/` | Clone original preservado |
-| `workspaces/baseline/` | Worktree no commit original, em detached HEAD |
-| `workspaces/experiments/` | Worktree na branch `final/experiments`, inicialmente igual ao baseline |
+| `visualnav-transformer/` | Clone local de referência preservado e ignorado pelo Git; não é necessário em novas instalações |
+| `workspaces/baseline/` | Código original versionado no repositório único |
+| `workspaces/experiments/` | Código para alterações, versionado no mesmo repositório |
 | `environments/baseline/` | Ambiente Python exclusivo do baseline |
 | `environments/experiments/` | Ambiente Python exclusivo das alterações |
 | `vendor/diffusion_policy/` | Dependência externa compartilhada, sem alterações |
@@ -20,7 +20,9 @@ A preparação separa o código e os ambientes Python do baseline e das futuras 
 | `logs/` | Logs de instalação, dados e testes |
 | `runs/baseline/`, `runs/experiments/` | Configurações, checkpoints e relatórios de cada execução |
 
-Os worktrees têm diretórios de trabalho separados e compartilham apenas os objetos e metadados do Git com o clone original. Não remova o clone original. Para experimentar, edite apenas `workspaces/experiments/`. Não modifique `vendor/diffusion_policy/`, pois a dependência é comum aos dois ambientes; se ela precisar de alterações experimentais, crie uma cópia exclusiva e reinstale-a apenas no ambiente de experimentos.
+As pastas `workspaces/baseline/` e `workspaces/experiments/` são diretórios comuns versionados em `deep-learning-nomad`, sem repositórios Git aninhados. Edite apenas a pasta de experimentos para preservar o baseline. O commit dos autores usado como referência está em `environments/source-commit.txt`, e as licenças originais foram mantidas nas duas cópias. O clone local `visualnav-transformer/` é uma referência opcional e não é necessário para recriar os ambientes.
+
+Não modifique `vendor/diffusion_policy/`, pois a dependência é comum aos dois ambientes; se ela precisar de alterações experimentais, crie uma cópia exclusiva e reinstale-a apenas no ambiente de experimentos.
 
 ## Hardware e versões
 
@@ -38,7 +40,7 @@ Execute a partir desta pasta, onde estão `scripts/` e `visualnav-transformer/`:
 bash scripts/setup_environments.sh
 ```
 
-O script usa `uv`, instala o Python isolado, monta os worktrees se necessário, instala o mesmo conjunto de versões nos dois ambientes e vincula cada ambiente ao seu próprio `vint_train`. O pacote externo `diffusion_policy` é instalado sem dependências adicionais do stack de robótica. Seu `setup.py` usa `find_packages()` mas o pacote não contém `__init__.py`; a instalação editável moderna padrão produz um pacote vazio. Usamos `--config-settings editable_mode=compat`, que adiciona o caminho do repositório e permite importar seus namespace packages sem modificar a dependência. O timeout HTTP de 600 segundos evita a falha observada no primeiro download das bibliotecas CUDA com o limite padrão de 30 segundos.
+O script usa `uv`, instala o Python isolado, verifica as duas pastas de código versionadas, instala o mesmo conjunto de versões nos dois ambientes e vincula cada ambiente ao seu próprio `vint_train`. O pacote externo `diffusion_policy` é instalado sem dependências adicionais do stack de robótica. Seu `setup.py` usa `find_packages()` mas o pacote não contém `__init__.py`; a instalação editável moderna padrão produz um pacote vazio. Usamos `--config-settings editable_mode=compat`, que adiciona o caminho do repositório e permite importar seus namespace packages sem modificar a dependência. O timeout HTTP de 600 segundos evita a falha observada no primeiro download das bibliotecas CUDA com o limite padrão de 30 segundos.
 
 Para ativar um ambiente:
 

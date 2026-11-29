@@ -14,7 +14,7 @@ A validação confirmou hashes SHA256 dos HDF5 selecionados, decodificação de 
 | --- | --- | --- |
 | Dependências compatíveis, 74 pacotes incluindo os dois locais | Passou | Passou |
 | Imports das 19 bibliotecas verificadas | Passou | Passou |
-| Pacote local vinculado ao worktree correto | Passou | Passou |
+| Pacote local vinculado ao diretório correto | Passou | Passou |
 | CLI original `train.py --help` | Passou | Passou |
 | Kernel CUDA e carregamento dos dados reais | Passou | Passou |
 | Objetivo mascarado não altera o contexto quando sua imagem muda | Passou, diferença máxima 0 | Passou, diferença máxima 0 |
@@ -26,7 +26,7 @@ A validação confirmou hashes SHA256 dos HDF5 selecionados, decodificação de 
 
 | Medição do teste | Baseline | Experimentos |
 | --- | --- | --- |
-| Tempo do loop de treino e avaliação | 1.90 s | 1.77 s |
+| Tempo do loop de treino e avaliação | 1.96 s | 1.72 s |
 | Pico de memória alocada pelo PyTorch | 707.1 MiB | 707.1 MiB |
 
 O tempo exclui instalação, imports, montagem dos dados e verificações anteriores ao loop. A memória é a alocação reportada pelo PyTorch, não toda a memória usada pelo sistema e pelo driver. A pequena diferença numérica entre métricas dos ambientes é compatível com execução não determinística na GPU; as arquiteturas e versões instaladas são iguais.
@@ -44,6 +44,8 @@ Os logs das duas tentativas de integração que falharam foram preservados em `l
 
 ## Repetição e próximas etapas
 
-Use os comandos de [AMBIENTES.md](AMBIENTES.md). `scripts/setup_environments.sh` foi também executado usando o lock completo, que fixa 72 dependências de terceiros; os dois pacotes locais ficam vinculados aos caminhos e commits documentados. Os dois ambientes usam os mesmos pins, dados e scripts, com worktrees distintos.
+Use os comandos de [AMBIENTES.md](AMBIENTES.md). `scripts/setup_environments.sh` foi também executado usando o lock completo, que fixa 72 dependências de terceiros; os dois pacotes locais ficam vinculados aos caminhos e commits documentados. Os dois ambientes usam os mesmos pins, dados e scripts, com pastas de código distintas no mesmo repositório.
 
-A preparação está concluída. As próximas etapas científicas são definir as substituições de módulos no worktree de experimentos, treinar baseline e variantes sob o mesmo orçamento e agregar métricas no conjunto de avaliação. O subconjunto atual é uma seleção pela ordem do arquivo, não uma amostra aleatória de toda a base nem uma divisão por ambiente físico.
+A preparação está concluída. As próximas etapas científicas são definir as substituições de módulos na pasta de experimentos, treinar baseline e variantes sob o mesmo orçamento e agregar métricas no conjunto de avaliação. O subconjunto atual é uma seleção pela ordem do arquivo, não uma amostra aleatória de toda a base nem uma divisão por ambiente físico.
+
+A suíte completa foi repetida após a consolidação no repositório único, incluindo a instalação pelos caminhos versionados e os testes dos dois ambientes. Os códigos de baseline e experimentos preservam os 71 arquivos do commit original.
