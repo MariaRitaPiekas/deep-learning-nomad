@@ -1,0 +1,15 @@
+/environments/baseline/
+/environments/experiments/
+/workspaces/
+/vendor/
+/data/raw/
+/data/processed/
+/data/splits/**/*.lmdb/
+/data/splits/**/*.pkl
+/runs/
+__pycache__/
+
+/visualnav-transformer/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "trajectories": 24,
+  "frames": 2425,
+  "train_trajectories": 19,
+  "test_trajectories": 5,
+  "checks": [
+    "raw_sha256",
+    "all_images_decode",
+    "odometry_lengths_shapes_finite",
+    "disjoint_trajectory_split"
+  ]
+}

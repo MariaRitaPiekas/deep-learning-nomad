@@ -1,0 +1,10 @@
+Using Python 3.10.20 environment at: environments/experiments
+Resolved 2 packages in 409ms
+   Building vint-train @ file:///home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train
+   Building diffusion-policy @ file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy
+      Built diffusion-policy @ file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy
+      Built vint-train @ file:///home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train
+Prepared 2 packages in 239ms
+Installed 2 packages in 1ms
+ + diffusion-policy==0.0.0 (from file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy)
+ + vint-train==0.1.0 (from file:///home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train)

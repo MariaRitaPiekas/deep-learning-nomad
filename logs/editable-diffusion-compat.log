@@ -1,0 +1,8 @@
+Using Python 3.10.20 environment at: environments/experiments
+Resolved 1 package in 574ms
+   Building diffusion-policy @ file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy
+      Built diffusion-policy @ file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy
+Prepared 1 package in 198ms
+Uninstalled 1 package in 1ms
+Installed 1 package in 0.40ms
+ ~ diffusion-policy==0.0.0 (from file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy)

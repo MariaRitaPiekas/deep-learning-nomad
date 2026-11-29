@@ -1,0 +1,41 @@
+Python 3.10.20 is already installed
+Using Python 3.10.20 environment at: environments/baseline
+Checked 22 packages in 29ms
+Using Python 3.10.20 environment at: environments/baseline
+Resolved 1 package in 341ms
+   Building vint-train @ file:///home/maria/Documents/Faculdade/deep_learning/workspaces/baseline/train
+      Built vint-train @ file:///home/maria/Documents/Faculdade/deep_learning/workspaces/baseline/train
+Prepared 1 package in 151ms
+Installed 1 package in 0.48ms
+ + vint-train==0.1.0 (from file:///home/maria/Documents/Faculdade/deep_learning/workspaces/baseline/train)
+Using Python 3.10.20 environment at: environments/baseline
+Resolved 1 package in 448ms
+   Building diffusion-policy @ file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy
+      Built diffusion-policy @ file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy
+Prepared 1 package in 174ms
+Installed 1 package in 0.39ms
+ + diffusion-policy==0.0.0 (from file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy)
+Using Python 3.10.20 environment at: environments/baseline
+Checked 74 packages in 0.85ms
+All installed packages are compatible
+Using Python 3.10.20 environment at: environments/experiments
+Checked 22 packages in 11ms
+Using Python 3.10.20 environment at: environments/experiments
+Resolved 1 package in 494ms
+   Building vint-train @ file:///home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train
+      Built vint-train @ file:///home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train
+Prepared 1 package in 231ms
+Uninstalled 1 package in 0.44ms
+Installed 1 package in 0.36ms
+ ~ vint-train==0.1.0 (from file:///home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train)
+Using Python 3.10.20 environment at: environments/experiments
+Resolved 1 package in 532ms
+   Building diffusion-policy @ file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy
+      Built diffusion-policy @ file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy
+Prepared 1 package in 119ms
+Uninstalled 1 package in 2ms
+Installed 1 package in 0.35ms
+ ~ diffusion-policy==0.0.0 (from file:///home/maria/Documents/Faculdade/deep_learning/vendor/diffusion_policy)
+Using Python 3.10.20 environment at: environments/experiments
+Checked 74 packages in 1ms
+All installed packages are compatible

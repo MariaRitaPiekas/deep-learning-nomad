@@ -1,0 +1,50 @@
+{
+  "workspace": "baseline",
+  "smoke": true,
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "architecture": [
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "parameters": 19049675,
+  "dataset_samples": {
+    "train": 1615,
+    "test": 474
+  },
+  "run_samples": {
+    "train": 16,
+    "test": 8
+  },
+  "train_steps": 4,
+  "eval_batches": 2,
+  "goal_mask_invariance_max_error": 0.0,
+  "train_eval_seconds": 2.2514054775238037,
+  "peak_gpu_memory_bytes": 741422080,
+  "single_test_batch_metrics_after_smoke_NOT_benchmark": {
+    "uc_action_loss": 66.40419006347656,
+    "uc_action_waypts_cos_sim": 0.0735032707452774,
+    "uc_multi_action_waypts_cos_sim": -0.049279142171144485,
+    "gc_dist_loss": 220.886474609375,
+    "gc_action_loss": 47.3699836730957,
+    "gc_action_waypts_cos_sim": -0.3414020240306854,
+    "gc_multi_action_waypts_cos_sim": -0.15975803136825562
+  },
+  "checks": [
+    "gpu_kernel",
+    "real_data_loader",
+    "goal_mask_invariance",
+    "10_step_ddpm",
+    "upstream_train",
+    "upstream_eval",
+    "finite_weights",
+    "optimizer_update",
+    "ema_checkpoint_reload"
+  ]
+}

@@ -1,0 +1,33 @@
+/home/maria/Documents/Faculdade/deep_learning/environments/experiments/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+Start ViNT DP Training Epoch 0/0
+Train Batch:   0%|          | 0/4 [00:00<?, ?it/s]Train Batch:   0%|          | 0/4 [00:00<?, ?it/s, loss=1.11](epoch 0) (batch 0/3) uc_action_loss (train): 47.5902 (100pt moving_avg: 47.5902) (avg: 47.5902)
+(epoch 0) (batch 0/3) uc_action_waypts_cos_sim (train): 0.5099 (100pt moving_avg: 0.5099) (avg: 0.5099)
+(epoch 0) (batch 0/3) uc_multi_action_waypts_cos_sim (train): 0.5494 (100pt moving_avg: 0.5494) (avg: 0.5494)
+(epoch 0) (batch 0/3) gc_dist_loss (train): 188.9176 (100pt moving_avg: 188.9176) (avg: 188.9176)
+(epoch 0) (batch 0/3) gc_action_loss (train): 46.685 (100pt moving_avg: 46.685) (avg: 46.685)
+(epoch 0) (batch 0/3) gc_action_waypts_cos_sim (train): 0.7545 (100pt moving_avg: 0.7545) (avg: 0.7545)
+(epoch 0) (batch 0/3) gc_multi_action_waypts_cos_sim (train): 0.7907 (100pt moving_avg: 0.7907) (avg: 0.7907)
+Train Batch:  25%|██▌       | 1/4 [00:00<00:01,  2.62it/s, loss=1.11]Train Batch:  25%|██▌       | 1/4 [00:00<00:01,  2.62it/s, loss=0.974]Train Batch:  50%|█████     | 2/4 [00:00<00:00,  4.43it/s, loss=0.974]Train Batch:  50%|█████     | 2/4 [00:00<00:00,  4.43it/s, loss=1.08] Train Batch:  75%|███████▌  | 3/4 [00:00<00:00,  4.54it/s, loss=1.08]Train Batch:  75%|███████▌  | 3/4 [00:00<00:00,  4.54it/s, loss=1.15]Train Batch: 100%|██████████| 4/4 [00:00<00:00,  4.88it/s, loss=1.15]                                                                     Saved EMA model to /home/maria/Documents/Faculdade/deep_learning/runs/experiments/smoke-20261129-193530/ema_latest.pth
+Saved model to /home/maria/Documents/Faculdade/deep_learning/runs/experiments/smoke-20261129-193530/0.pth
+Start recon_test ViNT DP Testing Epoch 0/0
+Evaluating recon_test for epoch 0:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating recon_test for epoch 0:   0%|          | 0/2 [00:00<?, ?it/s, loss=1.19](epoch 0) (batch 0/1) uc_action_loss (recon_test): 73.6264 (100pt moving_avg: 73.6264) (avg: 73.6264)
+(epoch 0) (batch 0/1) uc_action_waypts_cos_sim (recon_test): -0.361 (100pt moving_avg: -0.361) (avg: -0.361)
+(epoch 0) (batch 0/1) uc_multi_action_waypts_cos_sim (recon_test): -0.42 (100pt moving_avg: -0.42) (avg: -0.42)
+(epoch 0) (batch 0/1) gc_dist_loss (recon_test): 269.4439 (100pt moving_avg: 269.4439) (avg: 269.4439)
+(epoch 0) (batch 0/1) gc_action_loss (recon_test): 37.1919 (100pt moving_avg: 37.1919) (avg: 37.1919)
+(epoch 0) (batch 0/1) gc_action_waypts_cos_sim (recon_test): 0.5795 (100pt moving_avg: 0.5795) (avg: 0.5795)
+(epoch 0) (batch 0/1) gc_multi_action_waypts_cos_sim (recon_test): 0.6204 (100pt moving_avg: 0.6204) (avg: 0.6204)
+Evaluating recon_test for epoch 0:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s, loss=1.19]Evaluating recon_test for epoch 0:  50%|█████     | 1/2 [00:01<00:00,  1.03it/s, loss=1.14]Evaluating recon_test for epoch 0: 100%|██████████| 2/2 [00:01<00:00,  2.13it/s, loss=1.14]                                                                                           
+Traceback (most recent call last):
+  File "/home/maria/Documents/Faculdade/deep_learning/scripts/run_nomad.py", line 142, in <module>
+    main()
+  File "/home/maria/Documents/Faculdade/deep_learning/scripts/run_nomad.py", line 116, in main
+    state = torch.load(output / 'ema_latest.pth',map_location=device,weights_only=True)
+  File "/home/maria/Documents/Faculdade/deep_learning/environments/experiments/lib/python3.10/site-packages/torch/serialization.py", line 1484, in load
+    with _open_file_like(f, "rb") as opened_file:
+  File "/home/maria/Documents/Faculdade/deep_learning/environments/experiments/lib/python3.10/site-packages/torch/serialization.py", line 759, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/home/maria/Documents/Faculdade/deep_learning/environments/experiments/lib/python3.10/site-packages/torch/serialization.py", line 740, in __init__
+    super().__init__(open(name, mode))
+FileNotFoundError: [Errno 2] No such file or directory: '/home/maria/Documents/Faculdade/deep_learning/runs/experiments/smoke-20261129-193530/ema_latest.pth'

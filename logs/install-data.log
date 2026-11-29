@@ -1,0 +1,18 @@
+Using Python 3.10.20 environment at: environments/experiments
+Resolved 8 packages in 1.09s
+Downloading h5py (5.1MiB)
+Downloading numpy (17.4MiB)
+Downloading pillow (4.3MiB)
+ Downloaded pillow
+ Downloaded h5py
+ Downloaded numpy
+Prepared 8 packages in 13.44s
+Installed 8 packages in 24ms
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + h5py==3.12.1
+ + idna==3.20
+ + numpy==1.26.4
+ + pillow==11.1.0
+ + requests==2.32.3
+ + urllib3==2.8.0

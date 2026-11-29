@@ -1,0 +1,38 @@
+Building LMDB cache for recon:   0%|          | 0/1881 [00:00<?, ?it/s]Building LMDB cache for recon:  30%|███       | 572/1881 [00:00<00:00, 5718.38it/s]Building LMDB cache for recon:  61%|██████    | 1144/1881 [00:00<00:00, 5433.99it/s]Building LMDB cache for recon:  90%|████████▉ | 1689/1881 [00:00<00:00, 5262.58it/s]Building LMDB cache for recon: 100%|██████████| 1881/1881 [00:00<00:00, 5309.40it/s]
+Building LMDB cache for recon:   0%|          | 0/544 [00:00<?, ?it/s]Building LMDB cache for recon:  87%|████████▋ | 474/544 [00:00<00:00, 4735.38it/s]Building LMDB cache for recon: 100%|██████████| 544/544 [00:00<00:00, 4946.54it/s]
+/home/maria/Documents/Faculdade/deep_learning/environments/experiments/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+Start ViNT DP Training Epoch 0/0
+Train Batch:   0%|          | 0/4 [00:00<?, ?it/s]Train Batch:   0%|          | 0/4 [00:00<?, ?it/s, loss=1.11](epoch 0) (batch 0/3) uc_action_loss (train): 47.5908 (100pt moving_avg: 47.5908) (avg: 47.5908)
+(epoch 0) (batch 0/3) uc_action_waypts_cos_sim (train): 0.5099 (100pt moving_avg: 0.5099) (avg: 0.5099)
+(epoch 0) (batch 0/3) uc_multi_action_waypts_cos_sim (train): 0.5494 (100pt moving_avg: 0.5494) (avg: 0.5494)
+(epoch 0) (batch 0/3) gc_dist_loss (train): 188.9176 (100pt moving_avg: 188.9176) (avg: 188.9176)
+(epoch 0) (batch 0/3) gc_action_loss (train): 46.6814 (100pt moving_avg: 46.6814) (avg: 46.6814)
+(epoch 0) (batch 0/3) gc_action_waypts_cos_sim (train): 0.7545 (100pt moving_avg: 0.7545) (avg: 0.7545)
+(epoch 0) (batch 0/3) gc_multi_action_waypts_cos_sim (train): 0.7907 (100pt moving_avg: 0.7907) (avg: 0.7907)
+Train Batch:  25%|██▌       | 1/4 [00:00<00:02,  1.18it/s, loss=1.11]Train Batch:  25%|██▌       | 1/4 [00:00<00:02,  1.18it/s, loss=0.974]Train Batch:  50%|█████     | 2/4 [00:00<00:00,  2.37it/s, loss=0.974]Train Batch:  50%|█████     | 2/4 [00:01<00:00,  2.37it/s, loss=1.08] Train Batch:  75%|███████▌  | 3/4 [00:01<00:00,  3.29it/s, loss=1.08]Train Batch:  75%|███████▌  | 3/4 [00:01<00:00,  3.29it/s, loss=1.15]Train Batch: 100%|██████████| 4/4 [00:01<00:00,  4.00it/s, loss=1.15]                                                                     Saved EMA model to /home/maria/Documents/Faculdade/deep_learning/runs/experiments/smoke-20261129-193503/ema_latest.pth
+Saved model to /home/maria/Documents/Faculdade/deep_learning/runs/experiments/smoke-20261129-193503/0.pth
+Start recon_test ViNT DP Testing Epoch 0/0
+Evaluating recon_test for epoch 0:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating recon_test for epoch 0:   0%|          | 0/2 [00:00<?, ?it/s, loss=1.19](epoch 0) (batch 0/1) uc_action_loss (recon_test): 73.6295 (100pt moving_avg: 73.6295) (avg: 73.6295)
+(epoch 0) (batch 0/1) uc_action_waypts_cos_sim (recon_test): -0.3611 (100pt moving_avg: -0.3611) (avg: -0.3611)
+(epoch 0) (batch 0/1) uc_multi_action_waypts_cos_sim (recon_test): -0.4201 (100pt moving_avg: -0.4201) (avg: -0.4201)
+(epoch 0) (batch 0/1) gc_dist_loss (recon_test): 269.4454 (100pt moving_avg: 269.4454) (avg: 269.4454)
+(epoch 0) (batch 0/1) gc_action_loss (recon_test): 37.198 (100pt moving_avg: 37.198) (avg: 37.198)
+(epoch 0) (batch 0/1) gc_action_waypts_cos_sim (recon_test): 0.5794 (100pt moving_avg: 0.5794) (avg: 0.5794)
+(epoch 0) (batch 0/1) gc_multi_action_waypts_cos_sim (recon_test): 0.6203 (100pt moving_avg: 0.6203) (avg: 0.6203)
+                                                                                   Traceback (most recent call last):
+  File "/home/maria/Documents/Faculdade/deep_learning/scripts/run_nomad.py", line 142, in <module>
+    main()
+  File "/home/maria/Documents/Faculdade/deep_learning/scripts/run_nomad.py", line 106, in main
+    train_eval_loop_nomad(
+  File "/home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train/vint_train/training/train_eval_loop.py", line 250, in train_eval_loop_nomad
+    evaluate_nomad(
+  File "/home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train/vint_train/training/train_utils.py", line 904, in evaluate_nomad
+    visualize_diffusion_action_distribution(
+  File "/home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train/vint_train/training/train_utils.py", line 1090, in visualize_diffusion_action_distribution
+    model_output_dict = model_output(
+  File "/home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train/vint_train/training/train_utils.py", line 1005, in model_output
+    uc_actions = get_action(diffusion_output, ACTION_STATS)
+  File "/home/maria/Documents/Faculdade/deep_learning/workspaces/experiments/train/vint_train/training/train_utils.py", line 956, in get_action
+    ndeltas = ndeltas.reshape(ndeltas.shape[0], -1, 2)
+RuntimeError: cannot reshape tensor of 0 elements into shape [0, -1, 2] because the unspecified dimension size -1 can be any value and is ambiguous

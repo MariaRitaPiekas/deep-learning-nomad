@@ -1,0 +1,8 @@
+usage: train.py [-h] [--config CONFIG]
+
+Visual Navigation Transformer
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG, -c CONFIG
+                        Path to the config file in train_config folder
