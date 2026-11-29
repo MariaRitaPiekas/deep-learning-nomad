@@ -17,3 +17,10 @@ bash scripts/test_all.sh
 ```
 
 Os resultados de integração ficam em `logs/` e `runs/`. Eles verificam funcionamento; o treinamento e a comparação científica dos módulos são etapas posteriores.
+
+## Repositórios privados
+
+- [deep-learning-nomad](https://github.com/MariaRitaPiekas/deep-learning-nomad): preparação, documentação, scripts e registros dos testes.
+- [nomad-experiments](https://github.com/MariaRitaPiekas/nomad-experiments): código dos autores na branch `main` e trabalho na branch `final/experiments`.
+
+Consulte [o fluxo de colaboração pelo GitHub](docs/GITHUB.md) para clonar e enviar alterações de cada parte.
