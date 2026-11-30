@@ -1,0 +1,15 @@
+metric,mean,n,unit,population
+distance_sq_error_steps2,37.00382618096083,474,steps^2,all examples
+gc_mse_normalized,1.3587345696760271,347,dimensionless,action_valid=1
+gc_ade_m,0.29380539510538667,347,m,action_valid=1
+gc_fde_m,0.6084798931731958,347,m,action_valid=1
+gc_waypoint_cosine,0.9676058915918774,347,dimensionless,action_valid=1
+gc_trajectory_cosine,0.9518955305261639,347,dimensionless,action_valid=1
+uc_mse_normalized,1.3932101013681044,347,dimensionless,action_valid=1
+uc_ade_m,0.2999754618069624,347,m,action_valid=1
+uc_fde_m,0.6214467608812735,347,m,action_valid=1
+uc_waypoint_cosine,0.9665133120003626,347,dimensionless,action_valid=1
+uc_trajectory_cosine,0.9511320834888162,347,dimensionless,action_valid=1
+gc_noise_mse,0.02000373153444301,474,dimensionless,all examples
+uc_noise_mse,0.020270627196205246,474,dimensionless,all examples
+random_noise_mse,0.020091175070137596,474,dimensionless,all examples
