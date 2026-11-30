@@ -15,6 +15,7 @@ class NoMaD_ViNT(nn.Module):
         mha_num_attention_heads: Optional[int] = 2,
         mha_num_attention_layers: Optional[int] = 2,
         mha_ff_dim_factor: Optional[int] = 4,
+        vision_norm: str = "group",
     ) -> None:
         """
         NoMaD ViNT Encoder class
@@ -23,11 +24,15 @@ class NoMaD_ViNT(nn.Module):
         self.obs_encoding_size = obs_encoding_size
         self.goal_encoding_size = obs_encoding_size
         self.context_size = context_size
+        if vision_norm not in {"group", "batch"}:
+            raise ValueError(f"Unsupported visual normalization: {vision_norm}")
+        self.vision_norm = vision_norm
 
         # Initialize the observation encoder
         if obs_encoder.split("-")[0] == "efficientnet":
             self.obs_encoder = EfficientNet.from_name(obs_encoder, in_channels=3) # context
-            self.obs_encoder = replace_bn_with_gn(self.obs_encoder)
+            if vision_norm == "group":
+                self.obs_encoder = replace_bn_with_gn(self.obs_encoder)
             self.num_obs_features = self.obs_encoder._fc.in_features
             self.obs_encoder_type = "efficientnet"
         else:
@@ -35,8 +40,16 @@ class NoMaD_ViNT(nn.Module):
         
         # Initialize the goal encoder
         self.goal_encoder = EfficientNet.from_name("efficientnet-b0", in_channels=6) # obs+goal
-        self.goal_encoder = replace_bn_with_gn(self.goal_encoder)
+        if vision_norm == "group":
+            self.goal_encoder = replace_bn_with_gn(self.goal_encoder)
         self.num_goal_features = self.goal_encoder._fc.in_features
+        if vision_norm == "batch":
+            # Match the original GroupNorm epsilon: isolate normalization statistics.
+            # Retain EfficientNet's BatchNorm momentum and running-statistics behavior.
+            for encoder in (self.obs_encoder, self.goal_encoder):
+                for layer in encoder.modules():
+                    if isinstance(layer, nn.BatchNorm2d):
+                        layer.eps = 1e-5
 
         # Initialize compression layers if necessary
         if self.num_obs_features != self.obs_encoding_size:
@@ -184,7 +197,3 @@ def replace_submodules(
         if predicate(m)]
     assert len(bn_list) == 0
     return root_module
-
-
-
-    

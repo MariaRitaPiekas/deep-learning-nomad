@@ -32,3 +32,11 @@ Os CSVs usam ponto decimal e vírgula como separador. As métricas de ação exc
 Uma trajetória é amostrada por modo e exemplo. Não há seleção da melhor amostra. MSE/ADE/FDE contra uma única trajetória demonstrada podem penalizar outras ações válidas, especialmente no modo exploratório. Estes resultados offline não medem sucesso ou colisões em um robô, e uma única semente de treino não estima variabilidade entre treinamentos.
 
 O scheduler foi avançado duas vezes por época, como no loop original; o mascaramento da perda de distância também mantém o comportamento dos autores. Detalhes do protocolo: `docs/TREINAR_ORIGINAL.md`.
+
+## Por que o NoMaD substitui BatchNorm por GroupNorm
+
+O artigo-base Diffusion Policy, seção 3.2, justifica a troca pela estabilidade do treinamento, especialmente ao usar média móvel exponencial dos pesos (EMA). O NoMaD implementa a mesma combinação de GroupNorm e EMA, mas a versão arXiv consultada não explica essa decisão em detalhe. A aplicação dessa justificativa ao NoMaD é uma interpretação técnica fundamentada na implementação e no método-base. [Diffusion Policy](https://arxiv.org/html/2303.04137v5#S3.SS2).
+
+BatchNorm usa estatísticas do lote no treino e estatísticas acumuladas na inferência; GroupNorm calcula estatísticas por exemplo e grupo nos dois modos. Na EMA instalada, os parâmetros são suavizados, mas os buffers da BatchNorm são copiados do modelo corrente, o que pode gerar incompatibilidade entre pesos médios e estatísticas. GroupNorm não depende desses buffers. Robustez a lotes pequenos é outra vantagem geral potencial, não uma motivação explicitamente demonstrada para o NoMaD. [BatchNorm](https://docs.pytorch.org/docs/2.9/generated/torch.nn.BatchNorm2d.html), [GroupNorm](https://docs.pytorch.org/docs/2.9/generated/torch.nn.GroupNorm.html), [Wu e He, 2018](https://arxiv.org/abs/1803.08494).
+
+Foi preparada uma variante que troca somente as normalizações dos dois encoders EfficientNet-B0: 98 camadas GroupNorm → BatchNorm, mantendo epsilon 1e-5, U-Net, Transformer, EMA e o protocolo de treino. Os 19.049.675 parâmetros aprendíveis são preservados. A variante ainda não foi treinada; não há resultados experimentais que confirmem ou refutem a hipótese. Implementação, fontes e comandos em [NORMALIZACAO.md](../../../../docs/NORMALIZACAO.md).

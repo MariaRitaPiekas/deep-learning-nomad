@@ -11,14 +11,17 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--name", default="original-seed0")
+    p.add_argument("--workspace", choices=["baseline", "experiments"], default="baseline")
     p.add_argument("--eval-seed", type=int, default=12345)
     p.add_argument("--eval-batch-size", type=int, default=16)
     args = p.parse_args()
     if Path(args.name).name != args.name or args.name in {".", "..", ""}:
         p.error("--name must be a folder name")
-    run = ROOT / "runs/baseline" / args.name
+    run = ROOT / "runs" / args.workspace / args.name
     test = run / f"test-seed{args.eval_seed}-batch{args.eval_batch_size}"
     config = json.loads((run / "config.json").read_text())
+    if config.get("workspace", "baseline") != args.workspace:
+        raise ValueError("--workspace differs from the recorded training configuration")
     train = json.loads((run / "training_summary.json").read_text())
     summary = json.loads((test / "summary.json").read_text())
     if train["status"] != "completed" or summary["checkpoint_sha256"] != train["checkpoint_sha256"]:
@@ -27,7 +30,7 @@ def main():
         epochs = list(csv.DictReader(stream))
     if len(epochs) != config["epochs"]:
         raise RuntimeError("Missing epoch records")
-    out = ROOT / "results/baseline" / args.name / test.name
+    out = ROOT / "results" / args.workspace / args.name / test.name
     if out.exists():
         raise FileExistsError(f"{out} already exists; preserve this export")
     out.mkdir(parents=True)
@@ -40,11 +43,17 @@ def main():
         writer.writerow(["parameter", "value"])
         for key, value in config.items():
             writer.writerow([key, json.dumps(value, ensure_ascii=False) if isinstance(value, (list, dict)) else value])
-    lines = ["# NoMaD original no subconjunto RECON", "",
+    is_original = config.get("vision_norm", "group") == "group"
+    title = "NoMaD original" if is_original else "NoMaD com BatchNorm nos encoders visuais"
+    architecture = ("A arquitetura e a função de treino dos autores foram preservadas. " if is_original else
+                    "A função de treino dos autores foi preservada; GroupNorm foi substituída pela BatchNorm "
+                    "das duas EfficientNet-B0, com epsilon 1e-5 igual ao baseline. "
+                    "A GroupNorm da U-Net e a LayerNorm do Transformer foram mantidas. ")
+    lines = [f"# {title} no subconjunto RECON", "",
              f"Execução `{args.name}`, semente de treino {config['seed']}, {config['epochs']} épocas, "
              f"batch {config['batch_size']}, {config['train_examples']} exemplos de treino.", "",
              "Reprodução parcial, treinada do zero com as 24 trajetórias selecionadas do RECON. "
-             "A arquitetura e a função de treino dos autores foram preservadas. "
+             + architecture +
              "O checkpoint é o EMA da última época, sem seleção usando o teste.", "",
              f"Teste: {summary['test_examples']} exemplos; {summary['valid_action_examples']} válidos "
              f"para métricas de ação. Semente de avaliação: {summary['eval_seed']}.", "",
@@ -64,6 +73,9 @@ def main():
               "O scheduler foi avançado duas vezes por época, como no loop original; o mascaramento "
               "da perda de distância também mantém o comportamento dos autores. "
               "Detalhes do protocolo: `docs/TREINAR_ORIGINAL.md`."]
+    if not is_original:
+        lines += ["", "Justificativa, fontes e protocolo da troca de normalização: "
+                  "[NORMALIZACAO.md](../../../../docs/NORMALIZACAO.md)."]
     (out / "relatorio.md").write_text("\n".join(lines) + "\n")
     import matplotlib
     matplotlib.use("Agg")

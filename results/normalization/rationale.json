@@ -1,0 +1,129 @@
+{
+  "status": "prepared_not_trained",
+  "question": "GroupNorm versus BatchNorm in both EfficientNet-B0 visual encoders under the same EMA regime",
+  "evidence": {
+    "explicit_source": "Diffusion Policy section 3.2: stability with EMA",
+    "nomad_specific": "technical inference from code; not explicitly justified in the NoMaD paper"
+  },
+  "change": {
+    "workspace": "experiments",
+    "vision_norm": "batch",
+    "layers_per_encoder": 49,
+    "total_visual_layers": 98,
+    "eps": 1e-05,
+    "momentum": 0.01,
+    "track_running_stats": true,
+    "parameters": 19049675,
+    "ema": "unchanged; no BatchNorm recalibration"
+  },
+  "baseline": {
+    "run": "original-seed0",
+    "metrics": [
+      {
+        "metric": "distance_sq_error_steps2",
+        "mean": 37.03191452322177,
+        "n": 474,
+        "unit": "steps^2",
+        "population": "all examples"
+      },
+      {
+        "metric": "gc_mse_normalized",
+        "mean": 1.6214814983115073,
+        "n": 347,
+        "unit": "dimensionless",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "gc_ade_m",
+        "mean": 0.316545313057793,
+        "n": 347,
+        "unit": "m",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "gc_fde_m",
+        "mean": 0.6626407039977116,
+        "n": 347,
+        "unit": "m",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "gc_waypoint_cosine",
+        "mean": 0.9617514768320133,
+        "n": 347,
+        "unit": "dimensionless",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "gc_trajectory_cosine",
+        "mean": 0.9429245415956898,
+        "n": 347,
+        "unit": "dimensionless",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "uc_mse_normalized",
+        "mean": 1.8667509804455622,
+        "n": 347,
+        "unit": "dimensionless",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "uc_ade_m",
+        "mean": 0.33972343145426825,
+        "n": 347,
+        "unit": "m",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "uc_fde_m",
+        "mean": 0.7185999875947274,
+        "n": 347,
+        "unit": "m",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "uc_waypoint_cosine",
+        "mean": 0.9555102104068833,
+        "n": 347,
+        "unit": "dimensionless",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "uc_trajectory_cosine",
+        "mean": 0.93441595983093,
+        "n": 347,
+        "unit": "dimensionless",
+        "population": "action_valid=1"
+      },
+      {
+        "metric": "gc_noise_mse",
+        "mean": 0.022517903490440982,
+        "n": 474,
+        "unit": "dimensionless",
+        "population": "all examples"
+      },
+      {
+        "metric": "uc_noise_mse",
+        "mean": 0.022987962509471067,
+        "n": 474,
+        "unit": "dimensionless",
+        "population": "all examples"
+      },
+      {
+        "metric": "random_noise_mse",
+        "mean": 0.022788261556934038,
+        "n": 474,
+        "unit": "dimensionless",
+        "population": "all examples"
+      }
+    ]
+  },
+  "variant_metrics": null,
+  "sources": [
+    "https://arxiv.org/html/2303.04137v5#S3.SS2",
+    "https://arxiv.org/abs/1803.08494",
+    "https://docs.pytorch.org/docs/2.9/generated/torch.nn.BatchNorm2d.html",
+    "https://docs.pytorch.org/docs/2.9/generated/torch.nn.GroupNorm.html"
+  ]
+}

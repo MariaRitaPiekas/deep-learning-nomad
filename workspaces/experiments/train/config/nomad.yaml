@@ -23,6 +23,7 @@ seed: 0
 # model params
 model_type: nomad
 vision_encoder: nomad_vint
+vision_norm: batch # Visual BatchNorm ablation; epsilon matched to baseline in NoMaD_ViNT
 encoding_size: 256
 obs_encoder: efficientnet-b0
 attn_unet: False

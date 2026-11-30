@@ -1,6 +1,7 @@
-"""Manual original-NoMaD training, full-test evaluation, and flat CSV results.
+"""Manual NoMaD training, full-test evaluation, and flat CSV results.
 
-Does not edit the authors' code. Training calls their train_nomad directly.
+Supports the untouched baseline and controlled visual-normalization variants.
+Training calls the authors' train_nomad directly.
 Run --help for commands. No computation starts when this module is imported.
 """
 import argparse
@@ -19,6 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "workspaces/baseline/train"
+WORKSPACE = "baseline"
+VISION_NORM = "group"
 
 
 def sha256(path):
@@ -177,10 +180,29 @@ def make_model(device):
     return NoMaD(
         NoMaD_ViNT(context_size=3, obs_encoding_size=256,
                    mha_num_attention_heads=4, mha_num_attention_layers=4,
-                   mha_ff_dim_factor=4),
+                   mha_ff_dim_factor=4,
+                   **({"vision_norm": VISION_NORM} if WORKSPACE == "experiments" else {})),
         ConditionalUnet1D(input_dim=2, global_cond_dim=256,
                           down_dims=[64, 128, 256], cond_predict_scale=False),
         DenseNetwork(256)).to(device)
+
+
+def normalization_info(model):
+    import torch.nn as nn
+    result = {}
+    for name in ("obs_encoder", "goal_encoder"):
+        encoder = getattr(model.vision_encoder, name)
+        batch = [m for m in encoder.modules() if isinstance(m, nn.BatchNorm2d)]
+        group = [m for m in encoder.modules() if isinstance(m, nn.GroupNorm)]
+        if VISION_NORM == "batch" and (not batch or group):
+            raise RuntimeError(f"Expected BatchNorm only in {name}; a conversion may still be active")
+        if VISION_NORM == "group" and (not group or batch):
+            raise RuntimeError(f"Expected GroupNorm only in {name}")
+        result[name] = {"batchnorm_layers": len(batch), "groupnorm_layers": len(group),
+                        "eps": sorted(set(m.eps for m in batch + group)),
+                        "batchnorm_momentum": sorted(set(m.momentum for m in batch)),
+                        "track_running_stats": sorted(set(m.track_running_stats for m in batch))}
+    return result
 
 
 def noise_scheduler():
@@ -219,6 +241,7 @@ def training(args):
 
     dataset = make_dataset("train")
     config = {"run_name": args.name, "seed": args.seed, "epochs": args.epochs,
+              "workspace": WORKSPACE, "vision_norm": VISION_NORM,
               "batch_size": args.batch_size, "lr": 1e-4, "optimizer": "AdamW",
               "warmup_scheduler_steps": 4, "scheduler_steps_per_epoch": 2,
               "scheduler": "cosine", "goal_mask_prob": 0.5, "alpha": 1e-4,
@@ -233,7 +256,7 @@ def training(args):
         return
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required. Use --dry-run to inspect the plan without training.")
-    folder = ROOT / "runs/baseline" / args.name
+    folder = ROOT / "runs" / WORKSPACE / args.name
     if folder.exists() and not args.resume:
         raise FileExistsError(f"{folder} already exists. Use --resume or another --name.")
     folder.mkdir(parents=True, exist_ok=True)
@@ -241,16 +264,17 @@ def training(args):
         raise FileNotFoundError("No completed-epoch checkpoint to resume")
     if args.resume:
         old = json.loads((folder / "config.json").read_text())
-        for key in config:
-            if key != "project_commit" and config[key] != old[key]:
-                raise ValueError(f"Resume configuration/provenance changed: {key}")
         if (folder / "training_summary.json").exists():
             previous = json.loads((folder / "training_summary.json").read_text())
             if previous.get("status") == "completed":
                 print(f"Training already completed: {folder}. Proceed to evaluate.")
                 return
+        for key in config:
+            if key != "project_commit" and config[key] != old[key]:
+                raise ValueError(f"Resume configuration/provenance changed: {key}")
     device = torch.device("cuda")
     model = make_model(device)
+    norm_info = normalization_info(model)
     ema = EMAModel(model=model, power=0.75)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)
     cosine = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
@@ -283,6 +307,7 @@ def training(args):
     else:
         config.update(gpu=torch.cuda.get_device_name(), torch=torch.__version__,
                       cuda=torch.version.cuda, parameters=sum(p.numel() for p in model.parameters()),
+                      normalization=norm_info,
                       started_at=datetime.now().astimezone().isoformat())
         write_json(folder / "config.json", config)
     wandb.init(mode="disabled")
@@ -366,8 +391,10 @@ def evaluation(args):
     from torch.utils.data import DataLoader
     from vint_train.training.train_utils import model_output, get_delta, normalize_data, ACTION_STATS
     from tqdm import tqdm
-    folder = ROOT / "runs/baseline" / args.name
+    folder = ROOT / "runs" / WORKSPACE / args.name
     config = json.loads((folder / "config.json").read_text())
+    if config.get("workspace", "baseline") != WORKSPACE or config.get("vision_norm", "group") != VISION_NORM:
+        raise ValueError("Use the same --workspace and --vision-norm as in training")
     summary = json.loads((folder / "training_summary.json").read_text())
     if summary["status"] != "completed":
         raise RuntimeError("Finish training before evaluation")
@@ -392,6 +419,7 @@ def evaluation(args):
     loader = DataLoader(fixed, batch_size=args.batch_size, shuffle=False, num_workers=0)
     device = torch.device("cuda")
     model = make_model(device)
+    normalization_info(model)
     model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True))
     model.eval()
     diffusion, transform = noise_scheduler(), normalizer()
@@ -463,6 +491,7 @@ def evaluation(args):
     for row in metrics_rows:
         append_csv(output / "metrics.csv", row)
     result = {"run_name": args.name, "training_seed": config["seed"], "eval_seed": args.eval_seed,
+              "workspace": WORKSPACE, "vision_norm": VISION_NORM,
               "eval_batch_size": args.batch_size, "checkpoint_sha256": sha256(checkpoint),
               "test_examples": len(rows), "valid_action_examples": sum(r["action_valid"] == 1 for r in rows),
               "evaluation_seconds": elapsed, "peak_gpu_mib": torch.cuda.max_memory_allocated()/1024**2,
@@ -490,12 +519,21 @@ def parser():
     evaluate.add_argument("--eval-seed", type=int, default=12345)
     evaluate.add_argument("--retry-incomplete", action="store_true",
                           help="Archive an interrupted evaluation and retry with the same settings")
+    for command in (train, evaluate):
+        command.add_argument("--workspace", choices=["baseline", "experiments"], default="baseline")
+        command.add_argument("--vision-norm", choices=["group", "batch"], default="group",
+                             help="Normalization of both EfficientNet visual encoders only")
     return p
 
 
 def main():
+    global WORKSPACE, VISION_NORM, SOURCE
     p = parser()
     args = p.parse_args()
+    WORKSPACE, VISION_NORM = args.workspace, args.vision_norm
+    SOURCE = ROOT / "workspaces" / WORKSPACE / "train"
+    if WORKSPACE == "baseline" and VISION_NORM != "group":
+        p.error("Keep the baseline unchanged; use --workspace experiments for BatchNorm")
     if args.batch_size < 1 or getattr(args, "epochs", 1) < 1:
         p.error("Batch size and epochs must be positive")
     seed = args.seed if args.command == "train" else args.eval_seed

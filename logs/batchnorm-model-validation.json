@@ -1,0 +1,36 @@
+{
+  "workspace": "experiments",
+  "normalization": {
+    "obs_encoder": {
+      "batchnorm_layers": 49,
+      "groupnorm_layers": 0,
+      "eps": [
+        1e-05
+      ],
+      "batchnorm_momentum": [
+        0.010000000000000009
+      ],
+      "track_running_stats": [
+        true
+      ]
+    },
+    "goal_encoder": {
+      "batchnorm_layers": 49,
+      "groupnorm_layers": 0,
+      "eps": [
+        1e-05
+      ],
+      "batchnorm_momentum": [
+        0.010000000000000009
+      ],
+      "track_running_stats": [
+        true
+      ]
+    }
+  },
+  "parameters": 19049675,
+  "unet_groupnorm_layers": 25,
+  "source_sha256": "d002f97a5198e244961d8fa60982f2fb451b2d2ac8366cb546de7becfa2af456",
+  "optimizer_steps": 0,
+  "training_started": false
+}

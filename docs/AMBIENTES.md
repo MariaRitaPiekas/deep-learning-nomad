@@ -102,7 +102,7 @@ environments/baseline/bin/python -u scripts/baseline_manual.py train --name orig
 
 O treinamento só começa quando esse comando é executado. O script `run_nomad.py` permanece como teste de integração e não deve ser usado para produzir a tabela científica final, pois seu resumo registra métricas de apenas um lote.
 
-Os dois ambientes começam com a arquitetura original. Substituições de módulos ainda precisam ser implementadas na pasta de experimentos. Preserve o protocolo comum, quantidade de treinamento e avaliação. A semente fixa ajuda a comparação, mas não garante determinismo numérico completo na GPU.
+O baseline mantém a arquitetura original. A pasta de experimentos permite a variante BatchNorm nos encoders visuais; veja [NORMALIZACAO.md](NORMALIZACAO.md). Preserve o protocolo comum, quantidade de treinamento e avaliação. A semente fixa ajuda a comparação, mas não garante determinismo numérico completo na GPU.
 
 ## Pontos do código original que afetam a interpretação
 
