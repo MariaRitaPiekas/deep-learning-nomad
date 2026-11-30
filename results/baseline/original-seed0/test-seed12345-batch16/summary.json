@@ -1,0 +1,122 @@
+{
+  "run_name": "original-seed0",
+  "training_seed": 0,
+  "eval_seed": 12345,
+  "eval_batch_size": 16,
+  "checkpoint_sha256": "923c5380271504e496573ba10cc8f66479f58ad1715b49c107cd8ce1f345f149",
+  "test_examples": 474,
+  "valid_action_examples": 347,
+  "evaluation_seconds": 10.31807216299967,
+  "peak_gpu_mib": 271.59521484375,
+  "sampling": "one stochastic trajectory per mode and example; no best-of-N selection",
+  "aggregation": "equal per-example weights; no batch-mean averaging or 0.01 smoothing",
+  "waypoint_to_meter_scale": 0.25,
+  "metrics": [
+    {
+      "metric": "distance_sq_error_steps2",
+      "mean": 37.03191452322177,
+      "n": 474,
+      "unit": "steps^2",
+      "population": "all examples"
+    },
+    {
+      "metric": "gc_mse_normalized",
+      "mean": 1.6214814983115073,
+      "n": 347,
+      "unit": "dimensionless",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "gc_ade_m",
+      "mean": 0.316545313057793,
+      "n": 347,
+      "unit": "m",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "gc_fde_m",
+      "mean": 0.6626407039977116,
+      "n": 347,
+      "unit": "m",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "gc_waypoint_cosine",
+      "mean": 0.9617514768320133,
+      "n": 347,
+      "unit": "dimensionless",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "gc_trajectory_cosine",
+      "mean": 0.9429245415956898,
+      "n": 347,
+      "unit": "dimensionless",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "uc_mse_normalized",
+      "mean": 1.8667509804455622,
+      "n": 347,
+      "unit": "dimensionless",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "uc_ade_m",
+      "mean": 0.33972343145426825,
+      "n": 347,
+      "unit": "m",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "uc_fde_m",
+      "mean": 0.7185999875947274,
+      "n": 347,
+      "unit": "m",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "uc_waypoint_cosine",
+      "mean": 0.9555102104068833,
+      "n": 347,
+      "unit": "dimensionless",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "uc_trajectory_cosine",
+      "mean": 0.93441595983093,
+      "n": 347,
+      "unit": "dimensionless",
+      "population": "action_valid=1"
+    },
+    {
+      "metric": "gc_noise_mse",
+      "mean": 0.022517903490440982,
+      "n": 474,
+      "unit": "dimensionless",
+      "population": "all examples"
+    },
+    {
+      "metric": "uc_noise_mse",
+      "mean": 0.022987962509471067,
+      "n": 474,
+      "unit": "dimensionless",
+      "population": "all examples"
+    },
+    {
+      "metric": "random_noise_mse",
+      "mean": 0.022788261556934038,
+      "n": 474,
+      "unit": "dimensionless",
+      "population": "all examples"
+    }
+  ],
+  "source_sha256": "53d6e5d065c375beef86f18ca88cb13a66d29dc2269bfd73e5d5137c53962113",
+  "runner_sha256": "16ca4b27a7edc1d0d2591e009d7855a6acb5bb7e33e42ce4c120f23472502ff9",
+  "upstream_commit": "dca79815b704e5aa9c6bdc3082351f9e3b2848c2",
+  "project_commit": "e801d06ead7507a8b6c795ccfed2635f65806d5f",
+  "manifest_sha256": "56f25ba3f231e7d8c97456f799b859206b0eb9ddfad05c8094fcffaa3f5dac92",
+  "train_split_sha256": "0f785fd632f300ba3df152c10a8e41baadae46d00328da2a0a69d9fc89a7147a",
+  "test_split_sha256": "2a75c6edcc34b68d0aba8b311daf08b50bcf3fbf487d8ebd7a33ace9be7597d4",
+  "dependencies_sha256": "c31e5e38cebb6658d261dd9088319e8b2d355ac707930659df8a905b2f219bbc"
+}

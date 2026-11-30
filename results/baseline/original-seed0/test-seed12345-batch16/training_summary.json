@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "epochs": 30,
+  "total_updates": 3030,
+  "total_training_seconds": 935.2246611139981,
+  "checkpoint_sha256": "923c5380271504e496573ba10cc8f66479f58ad1715b49c107cd8ce1f345f149",
+  "completed_at": "2026-11-29T21:16:06.974050-03:00"
+}
