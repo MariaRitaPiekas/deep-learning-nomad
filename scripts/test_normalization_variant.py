@@ -86,6 +86,13 @@ class TestNormalization(unittest.TestCase):
         self.assertEqual(ema.averaged_model[0].num_batches_tracked.item(), 12)
         self.assertFalse(ema.averaged_model.training)
 
+    def test_inference_helper_respects_recorded_normalization(self):
+        from evaluate_inference import make_model
+        model = make_model(ROOT / "workspaces/experiments/train", "cpu", vision_norm="batch")
+        self.assertEqual(sum(isinstance(m, nn.BatchNorm2d) for m in model.vision_encoder.modules()), 98)
+        self.assertFalse(any(isinstance(m, nn.GroupNorm) for m in model.vision_encoder.modules()))
+        self.assertEqual(sum(p.numel() for p in model.parameters()), 19049675)
+
     def test_baseline_code_is_unchanged(self):
         import baseline_manual as runner
         old = runner.SOURCE

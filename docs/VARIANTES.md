@@ -74,14 +74,19 @@ Use um nome que identifique a variante:
 
 ```bash
 environments/experiments/bin/python -u scripts/baseline_manual.py train \
-  --name variant-transformer-2 \
+  --workspace experiments --vision-norm batch --name batchnorm-seed0 \
   --epochs 30 --batch-size 16 --seed 0
 ```
 
-Atualmente `baseline_manual.py` grava especificamente o baseline. Variantes
-devem usar ou uma cópia adaptada desse runner ou um novo runner chamando o
-código em `workspaces/experiments/train`. O checkpoint, a configuração e os
-arquivos de avaliação devem conter o nome da variante.
+O runner agora suporta `--workspace experiments` e `--vision-norm batch` para
+a troca GroupNorm → BatchNorm nos dois encoders visuais. O baseline continua
+como padrão e seus arquivos não são alterados. A justificativa, os testes e os
+comandos completos estão em [NORMALIZACAO.md](NORMALIZACAO.md).
+
+As demais alterações de arquitetura listadas abaixo são possibilidades futuras:
+precisam ser implementadas e expostas pelo runner antes de executar. O runner
+manual não lê automaticamente todas as opções do YAML. O checkpoint, a
+configuração e os arquivos de avaliação devem conter o nome da variante.
 
 ## Configurações principais
 

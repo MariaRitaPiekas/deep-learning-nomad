@@ -65,17 +65,21 @@ def make_dataset(source, split):
     )
 
 
-def make_model(source, device):
+def make_model(source, device, vision_norm="group"):
     sys.path.insert(0, str(source))
     from diffusion_policy.model.diffusion.conditional_unet1d import ConditionalUnet1D
     from vint_train.models.nomad.nomad import NoMaD, DenseNetwork
     from vint_train.models.nomad.nomad_vint import NoMaD_ViNT
+    experimental = Path(source).resolve() == (ROOT / "workspaces/experiments/train").resolve()
+    if not experimental and vision_norm != "group":
+        raise ValueError("BatchNorm is only available in the experiments workspace")
     vision = NoMaD_ViNT(
         context_size=3,
         obs_encoding_size=256,
         mha_num_attention_heads=4,
         mha_num_attention_layers=4,
         mha_ff_dim_factor=4,
+        **({"vision_norm": vision_norm} if experimental else {}),
     )
     model = NoMaD(
         vision,
@@ -186,7 +190,7 @@ def main():
     training_summary = json.loads((run / "training_summary.json").read_text())
 
     device = torch.device("cuda")
-    model = make_model(source, device)
+    model = make_model(source, device, vision_norm=config.get("vision_norm", "group"))
     model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True))
     model.eval()
 
