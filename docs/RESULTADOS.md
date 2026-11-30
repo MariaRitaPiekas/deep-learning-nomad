@@ -49,3 +49,23 @@ Use os comandos de [AMBIENTES.md](AMBIENTES.md). `scripts/setup_environments.sh`
 A preparação está concluída. As próximas etapas científicas são definir as substituições de módulos na pasta de experimentos, treinar baseline e variantes sob o mesmo orçamento e agregar métricas no conjunto de avaliação. O subconjunto atual é uma seleção pela ordem do arquivo, não uma amostra aleatória de toda a base nem uma divisão por ambiente físico.
 
 A suíte completa foi repetida após a consolidação no repositório único, incluindo a instalação pelos caminhos versionados e os testes dos dois ambientes. Os códigos de baseline e experimentos preservam os 71 arquivos do commit original.
+
+## Variantes e inferência
+
+As variantes devem ser trabalhadas em branches separadas, sem modificar
+`workspaces/baseline/`. Consulte [VARIANTES.md](VARIANTES.md) para criar branches,
+treinar variantes e definir o protocolo comum.
+
+O checkpoint EMA já treinado pode ser comparado sem novo treinamento em DDPM e
+DDIM com 5, 10 ou 20 passos:
+
+```bash
+bash scripts/test_inference.sh baseline original-seed0
+```
+
+Para agregar todos os testes existentes:
+
+```bash
+environments/baseline/bin/python scripts/aggregate_results.py \
+  --output-dir results/comparison
+```
